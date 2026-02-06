@@ -1,0 +1,79 @@
+# Configurazione per esperimenti MAML
+
+# Configurazione generale
+general:
+  seed: 999
+  log_dir_prefix: "runs/maml_vit"
+  model_dir: "models"
+  results_dir: "results"
+
+model: "vit"
+
+# Configurazione del modello ViT
+vit_model:
+  image_size: 84
+  patch_size: 6
+  num_layers: 6
+  num_heads: 4
+  hidden_dim: 192
+  mlp_dim: 384
+  dropout: 0.2
+  attention_dropout: 0.2
+
+# Configurazione dei dataset
+dataset:
+  train:
+    n_task: 3200
+    seed: 71
+  val:
+    n_task: 600
+    seed: 77
+  test:
+    n_task: 600
+    seed: 802
+  query_dim: 15
+
+# DataLoader settings
+dataloader:
+  num_workers: 8
+  pin_memory: true
+  shuffle: true
+
+# Configurazione degli esperimenti
+experiments:
+  5way_1shot:
+    n_way: 5
+    k_shot: 1
+    batch_size: 4
+    gradient_steps: 5  
+    test_gradient_steps: 10
+    n_epochs: 100
+    lr: 0.05  #0.01
+    meta_lr: 0.0005 # 0.001
+    val_freq: 2
+    n_test_tasks: 600
+    
+  5way_5shot:
+    n_way: 5
+    k_shot: 5
+    batch_size: 2
+    gradient_steps: 7
+    test_gradient_steps: 10
+    n_epochs: 50
+    lr: 0.05 #0.01
+    meta_lr: 0.0005 #0.001
+    val_freq: 1
+    n_test_tasks: 600
+
+# Esperimento custom di esempio
+custom_experiment:
+  n_way: 5
+  k_shot: 3
+  batch_size: 6
+  gradient_steps: 7
+  test_gradient_steps: 12
+  n_epochs: 1
+  lr: 0.0008
+  meta_lr: 0.0003
+  val_freq: 10
+  n_test_tasks: 400
